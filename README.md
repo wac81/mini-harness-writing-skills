@@ -1,83 +1,63 @@
-# mini_harness 全局写作技能库
+# 中文小说创作与去 AI 味技能包
 
-## 仓库地址
+这是 **mini_harness 插件市场**的源仓库。7 个技能以插件形式发布，安装在应用内完成，不需要手动复制到任何目录（不要放进 `~/.miniharness/skills`、`~/.zcode/skills` 或任何项目目录）。
 
-- GitHub：https://github.com/wac81/mini-harness-writing-skills
-- 国内（自建服务器）：`ssh://wac@wuancheng.com:2222/home/wac/repos/mini-harness-writing-skills.git`
+## 安装
 
-## 安装到 ZCode（设置 → Skills）
+1. 打开 mini_harness → **设置 → 插件**；
+2. 点“刷新目录”；
+3. 搜索 `小说`、`去 AI 味` 或 `novel-`，点安装。
 
-ZCode 的用户级 Skills 库是 `~/.zcode/skills/`。复制进去即可，设置页和会话会直接发现：
+插件安装后由应用管理，出现在“已安装”里，并按工作区生效。
 
-```bash
-mkdir -p ~/.zcode/skills
-cp -R skills/. ~/.zcode/skills/
-```
+## 插件清单
 
-不要复制到项目的 `.zcode/skills/` 或 `.agents/skills/`——那会变成项目级安装。
+| 插件 ID | 用途 |
+|---|---|
+| `chinese-novelist` | 从 0 写整本中文小说：三层问答定题材/主角/冲突 → 大纲确认 → 分章创作 → 校验续写 |
+| `novel-outline` | 全书 / 分卷 / 单章细纲，主线支线、伏笔与节奏 |
+| `novel-expand` | 把章纲写成正文、扩写或续写一章，控制字数与章尾钩 |
+| `novel-cowrite` | 人机共写：卡在下一段时给 2–3 个情节走向让你挑，或你定目标/冲突/情绪，AI 出多版 |
+| `novel-deslop` | 去表面 AI 味：排比、空泛修辞、翻译腔、极端词、标点与符号 |
+| `novel-aidetect` | AI 味量化打分（0–10）+ 定位到具体句段，只诊断不改稿 |
+| `novel-human` | 去深层 AI 味：失控感、非理性选择、情绪不闭合、留白 |
 
-## 安装到 mini_harness
+## 人工选情节走向
 
-```bash
-git clone <本仓库地址> mini-harness-writing-skills
-cd mini-harness-writing-skills
-./install.sh
-```
+用 `novel-cowrite`。它会先停笔给出 A/B/C 选项表（发生什么、代价/风险、读感），你回 `A`、`A+B 混合` 或“都不要，改成……”后才落正文。
 
-安装到 `~/.miniharness/skills/`（用户级，所有项目可用；不写入任何项目目录）。
-已加入 `~/.miniharness/settings.json` 的 `skills_auto`，因此默认对模型可见，直接说需求即可触发；也可以显式调用 `/skill:<名字>`。
+在 `chinese-novelist` 里开局说“每章前给我 2–3 个情节走向让我选”，否则它在规划确认后会连续写完。
 
-如果桌面端用的是 **SSH 远程工作区**，技能必须装在远程主机的 `~/.miniharness/skills/`：
-在远程主机上执行 `./install.sh`，或从本机同步：
+## 去 AI 味顺序
 
-```bash
-rsync -az --delete -e "ssh -p 2222" skills/ user@host:~/.miniharness/skills/
-```
-
-## 技能清单
-
-| 技能 | 用途 | 典型触发 |
-|---|---|---|
-| `chinese-novelist` | 从 0 写整本中文小说：三层问答定题材/主角/冲突 → 大纲与人物档案确认 → 分章创作 → 自动校验。支持中断续写。 | "写一本小说""续写我的长篇" |
-| `novel-outline` | 全书 / 分卷 / 单章细纲，规划主线支线、伏笔与节奏。 | "帮我列大纲""设计伏笔" |
-| `novel-expand` | 把章纲写成正文、扩写或续写一章，控制字数、节奏、章尾钩。 | "按这个细纲写 3000 字" |
-| `novel-cowrite` | **人机共写**：你写一点 AI 接一点；或一次给 2–3 个情节走向/版本让你挑。 | "我卡住了，下一段怎么写""给我三个走向" |
-| `novel-aidetect` | 给正文打 AI 味指数（0–10），定位到具体句段，指出该先改哪里。 | "这段有多像 AI""帮我量化检测" |
-| `novel-deslop` | 去表面 AI 味：排比、空泛修辞、翻译腔、极端词、标点与符号问题。 | "太像 AI 了""帮我改得像真人" |
-| `novel-human` | 去深层 AI 味：加失控感、非理性选择、情绪不闭合、私货感。 | "读着像说明书""太工整太顺" |
-
-## 人工参与：怎么选情节走向
-
-最直接的是 `novel-cowrite`：
-
-- **Assist（辅助写）**：你写一段，AI 只接下一段；卡住时给 2–3 个可走方向。
-- **Director（导演模式）**：你不写正文，只给"目标 / 冲突 / 情绪 / 节奏"，AI 出多版供挑。
-
-它会先停笔给出选项表（A/B/C：发生什么、代价/风险、读感），你回 `A`、`A+B 混合` 或"都不要，改成……"后才落正文。
-在 `chinese-novelist` 里也可以开局就说："每章前给我 2–3 个情节走向让我选"，否则它在规划确认后会连续写完。
-
-## 去 AI 味：推荐顺序
-
-1. `novel-aidetect`：先量化，拿到 AI 味指数和扣分定位（只诊断，不改稿）。
-2. `novel-deslop`：改表面问题（修辞、句式、标点、重复、极端词）。
-3. `novel-human`：表面干净后仍"像说明书"，再加深层人味（失控、不闭合、偏心）。
+1. `novel-aidetect`：先量化，拿 AI 味指数和扣分定位；
+2. `novel-deslop`：改表面问题；
+3. `novel-human`：表面干净后仍像说明书，再加深层人味；
 4. 改完再跑一次 `novel-aidetect` 对比。
 
-## 显式调用
+## 仓库结构
 
-```text
-/skill:novel-cowrite 主角在雨夜发现信封，给我三个走向
-/skill:novel-deslop 把下面这段改得不像 AI
-/skill:novel-aidetect 给这章打个分
+```
+skills/<id>/SKILL.md     插件源文件
+skills/<id>/references/  参考资料
+packages/<id>.zip        插件包（ZIP 根目录是 SKILL.md）
 ```
 
-## 关闭自动触发
-
-编辑 `~/.miniharness/settings.json`，从 `skills_auto` 中删掉对应名字即可；技能仍保留，可用 `/skill:<名字>` 手动调用。全局技能默认是 manual-only，`skills_auto` 只是把它们加入自动索引。
+插件市场条目固定到本仓库的提交，并用 `packages/*.zip` 的 SHA-256 校验；ZIP 内的 `SKILL.md` 与 `skills/<id>/SKILL.md` 逐字节一致。
 
 ## 来源与许可
 
 - `chinese-novelist`：改编自 [PenglongHuang/chinese-novelist-skill](https://github.com/PenglongHuang/chinese-novelist-skill)，MIT。
 - `novel-*`：改编自 [tance-mang/chinese-webnovel-skills](https://github.com/tance-mang/chinese-webnovel-skills)，MIT。
 
-每个技能目录内都有 `LICENSE` 和 `SOURCE.md`，记录上游、版权与本地改动。
+每个技能目录内都有 `LICENSE` 和 `SOURCE.md`，记录上游、版权与本地改动。详见 `ATTRIBUTION.md`。
+
+## 开发调试（可选）
+
+只想在本地试跑、不经过插件市场时：
+
+```bash
+harness --skills-dir skills
+```
+
+这只是开发期临时加载，不是安装方式。
