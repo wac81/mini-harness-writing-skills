@@ -5,7 +5,18 @@
 - GitHub：https://github.com/wac81/mini-harness-writing-skills
 - 国内（自建服务器）：`ssh://wac@wuancheng.com:2222/home/wac/repos/mini-harness-writing-skills.git`
 
-## 安装
+## 安装到 ZCode（设置 → Skills）
+
+ZCode 的用户级 Skills 库是 `~/.zcode/skills/`。复制进去即可，设置页和会话会直接发现：
+
+```bash
+mkdir -p ~/.zcode/skills
+cp -R skills/. ~/.zcode/skills/
+```
+
+不要复制到项目的 `.zcode/skills/` 或 `.agents/skills/`——那会变成项目级安装。
+
+## 安装到 mini_harness
 
 ```bash
 git clone <本仓库地址> mini-harness-writing-skills
